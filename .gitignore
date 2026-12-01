@@ -1,0 +1,15 @@
+# ---- PRIVATE: never publish raw listings, İlan No, URLs, seller type ----
+data/private/
+**/private/
+# synthetic demo data
+demo_data/
+# python
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+cache/
+.venv/
+.env
+# exports that still contain İlan No / URL (keep private)
+data/processed/serdivan_parcels.*
+.pytest_cache/

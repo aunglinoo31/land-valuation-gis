@@ -1,0 +1,57 @@
+# Requirement checklist (assignment → where it is satisfied)
+
+Legend: ✅ implemented in code · 👤 your group must do it (manual / account needed)
+
+## Study area & listing collection (10)
+- 👤 Choose an İlçe with enough listings → `config.yaml → study_area` (+ optional `data/layers/study_area.geojson`)
+- ✅/👤 Sentinel-2 RGB with image date → `gee/01_sentinel2_rgb.js` (run it, screenshot → `docs/figures/sentinel2_rgb.png`, shown in the app)
+- 👤 ≥300 listings collected manually in ~2 months, dates stated → `docs/data_collection_guide.md`, `config.yaml → collection`
+- ✅ No seller names/phones (validator drops such columns) · URL kept (required in the private file)
+
+## Parcel coordinates & ad details (10)
+- ✅ İlan No, İlan Tarihi, URL, İmar, m², Fiyat, Kaks, Gabari, Tapu, Kimden → `templates/listings_template.csv`
+- ✅ `unit_tl_m2 = fiyat_tl / area_m2` (label) → `src/parsing.py`
+- 👤 Coordinates from the listing map (manual)
+- ✅ Point layer `value_points` (SHP + GeoJSON + GPKG) and `value_points.csv` → `data/processed/`
+
+## Features (10)
+- ✅ 22 features: ad (imar, emsal, gabari, m², tapu) · GEE (NDVI, NDBI, MNDWI, VIIRS, elevation, slope, built-up share,
+  tree share, cropland share, built-up change) · OSM distances (centre, main roads, transit, schools, hospitals, parks, water)
+- ✅ Source, date and resolution of each feature → `data_dictionary.md` (auto-generated) and the app's "Model & method" page
+
+## Spatial regression dataset (10)
+- ✅ `value_points.gpkg` + `.shp`, `regression_dataset.csv` (latitude, longitude, x, y, unit_tl_m2, all features), `data_dictionary.md`
+  (the public copy uses `point_id` in place of `ilan_no` because of the publishing rule; the private copy keeps `ilan_no`)
+- ✅ Global Moran's I + LISA map → `outputs/morans_i.json`, `outputs/lisa_map.png`
+
+## Models (15)
+- ✅ Random Forest, XGBoost, LightGBM · ✅ tuning grid (64 runs) · ✅ spatial block CV, R²/RMSE (TL/m²) + MAE/MAPE
+- ✅ SHAP of the best model · ✅ comparison table → `outputs/model_comparison_vN.md`
+
+## Land value mapping (5)
+- ✅ 30 m grid prediction over the whole study area → `outputs/pred_unit_tl_m2_vN.tif`, `value_map_vN.png`
+
+## Decision support system (20)
+- ✅ Click a location / listing → predicted value + details (Valuation map)
+- ✅ Fair-price check ±15 % (Fair-price check)
+- ✅ Search by budget, m², imar; best value on the map (Search)
+- ✅ Filter by imar and value class (Valuation map sidebar)
+- ✅ Scenarios: emsal/imar/m² change, add a metro station/park/school… (Scenarios)
+- ✅ Price index map (median = 100) per cell or mahalle, with legend (Land price index)
+- ✅ Upload listings + feature data (CSV/GeoJSON), template, column + coordinate validation, clear errors
+- ✅ Retrain, re-predict, before/after accuracy and maps, version + date, rollback
+- ✅ Download results (CSV, GeoJSON, GeoTIFF, ZIP)
+- ✅ Standalone: local feature stack and model, no GEE/Google API at run time; basemap optional (toggle)
+- ✅ Disclaimer on every page · ✅ title + members + supervisor on every page
+
+## GitHub, Zenodo, hosting (20)
+- ✅ README (title, course, members + numbers, supervisor, hosted link, DOI badge) → `python -m src.sync_meta`
+- ✅ Notebooks, source, requirements.txt, data / download instructions
+- 👤 Commit history with every member → `docs/deployment_guide.md`
+- ✅ Raw listings not published (`data/private/` git-ignored; only model variables public)
+- ✅/👤 Zenodo: `.zenodo.json` (members as authors, supervisor in the notes); create a release to get the DOI
+- 👤 Host on Streamlit Community Cloud → `docs/deployment_guide.md`
+
+## Deliverables
+- 👤 Report → `docs/report_template.md` (cover page, all sections, private appendix)
+- Deadline **20 December 2026**

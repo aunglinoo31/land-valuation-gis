@@ -1,0 +1,83 @@
+# =====================================================================
+#  Project configuration — EDIT THE "project" AND "study_area" BLOCKS
+# =====================================================================
+project:
+  title: "A GIS and ML-Based Land Parcel Valuation System for Decision Support"
+  course: "CME434 Geographic Information Systems, Karabük University"
+  department: "Department of Computer Engineering, Karabük University"
+  supervisor: "Dr. Öğr. Üyesi Sohaib K. M. Abujayyab"
+  members:                       # names + student numbers of BOTH members
+    - {name: "Marwane El Idrissi Amraoui", number: "2210213546"}
+    - {name: "Aung Lin Oo Aung Lin Oo", number: "2210213563"}
+  github_url: "https://github.com/<user>/land-valuation-gis"
+  hosted_url: "https://<your-app>.streamlit.app"
+  zenodo_doi: "10.5281/zenodo.XXXXXXX"
+
+study_area:
+  name: "Serdivan"               # İlçe
+  province: "Sakarya"
+  # [min_lon, min_lat, max_lon, max_lat] (WGS84). Used when no
+  # data/layers/study_area.geojson (ilçe boundary) is present.
+  bbox: [30.2154, 40.7123, 30.3871, 40.8498]
+  city_centre: [30.4034, 40.7806] # [lon, lat] Sakarya city centre (Adapazarı) — main attraction pole
+  crs_projected: "EPSG:32636"     # UTM 36N (use EPSG:32635 west of 30°E, 32637 east of 36°E, 32638 east of 42°E)
+
+collection:                       # state the real dates you collected the listings
+  start: "2026-12-01"
+  end: "2026-12-04"
+  source: "sahibinden.com / emlakjet.com / hepsiemlak.com (manual, publicly visible listings)"
+
+paths:
+  data_root: "data"               # override with env var LVS_DATA_ROOT (e.g. demo_data)
+
+features:
+  grid_res_m: 30                  # feature-stack and prediction grid resolution
+  buffer_m: 100                   # remote-sensing values = mean within this radius around a point
+  gee:                            # documented in data_dictionary.md
+    s2_start: "2026-06-01"
+    s2_end: "2026-09-30"
+    viirs_year: 2025
+    worldcover_year: 2021
+    ghsl_from: 2000
+    ghsl_to: 2020
+
+cleaning:
+  min_area_m2: 100
+  max_area_m2: 200000
+  iqr_k: 2.0                      # outlier rule on log(unit price): Q1-k*IQR .. Q3+k*IQR
+
+categories:
+  imar: [Konut, Ticari, Ticari_Konut, Sanayi, Tarla, Tarim, Turizm, Diger]
+  tapu: [Mustakil, Hisseli, Kat, Tahsis_Zilliyet, Belirtilmemis, Diger]
+
+model:
+  log_target: true
+  cv_block_m: 1000                # spatial block size for block cross-validation
+  cv_folds: 5
+  fair_band: 0.15                 # ±15 % → fair
+  random_state: 42
+  tuning:
+    RandomForest:
+      n_estimators: [300, 600]
+      max_depth: [null, 14]
+      min_samples_leaf: [1, 3]
+      max_features: [0.5, "sqrt"]
+    XGBoost:
+      n_estimators: [300, 700]
+      max_depth: [3, 5]
+      learning_rate: [0.03, 0.08]
+      subsample: [0.8]
+      colsample_bytree: [0.8]
+      min_child_weight: [1, 3]
+    LightGBM:
+      n_estimators: [300, 700]
+      num_leaves: [15, 31]
+      learning_rate: [0.03, 0.08]
+      min_child_samples: [10, 20]
+      subsample: [0.8]
+      subsample_freq: [1]
+      colsample_bytree: [0.8]
+
+app:
+  scenario_step: 2                # scenario grid = every Nth pixel (speed on free hosting)
+  basemap_default: true

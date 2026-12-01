@@ -1,0 +1,18 @@
+{
+  "downloaded": "2026-12-01",
+  "bbox": [
+    30.1854008,
+    40.6823405,
+    30.4170678,
+    40.8797561
+  ],
+  "counts": {
+    "main_roads": 1025,
+    "transit": 186,
+    "schools": 134,
+    "hospitals": 42,
+    "parks": 256,
+    "water": 64
+  },
+  "source": "OpenStreetMap contributors (ODbL) via Overpass API / osmnx 2.2.0"
+}
