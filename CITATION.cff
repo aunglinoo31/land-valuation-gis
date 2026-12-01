@@ -8,7 +8,7 @@ authors:
   - name: "Aung Lin Oo Aung Lin Oo"
     affiliation: "Karabük University"
 doi: "10.5281/zenodo.XXXXXXX"
-url: "https://github.com/<user>/land-valuation-gis"
+url: "https://github.com/marwanedev/land-valuation-gis"
 license: MIT
 abstract: "CME434 Geographic Information Systems, Karabük University final project. Supervisor: Dr. Öğr. Üyesi Sohaib K. M. Abujayyab."
 keywords: [GIS, land valuation, machine learning, Türkiye]

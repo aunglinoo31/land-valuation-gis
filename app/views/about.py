@@ -57,7 +57,8 @@ if (P.outputs / "lisa_map.png").exists():
 s2 = ROOT / "docs" / "figures" / "sentinel2_rgb.png"
 if s2.exists():
     st.markdown("### Sentinel-2 RGB image of the study area")
-    st.image(str(s2), width=650)
+    st.image(str(s2), width=650, caption=f"Sentinel-2 L2A true colour (B4/B3/B2), image date "
+             f"{CFG['features']['gee'].get('s2_rgb_figure_date', 'see report')} — Copernicus / Google Earth Engine")
 
 st.markdown("### Features: source, date and resolution")
 st.dataframe(pd.DataFrame([{"feature": k, "unit": META[k][0], "source": META[k][1], "date": META[k][2],

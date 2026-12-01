@@ -9,7 +9,7 @@ project:
   members:                       # names + student numbers of BOTH members
     - {name: "Marwane El Idrissi Amraoui", number: "2210213546"}
     - {name: "Aung Lin Oo Aung Lin Oo", number: "2210213563"}
-  github_url: "https://github.com/<user>/land-valuation-gis"
+  github_url: "https://github.com/marwanedev/land-valuation-gis"
   hosted_url: "https://<your-app>.streamlit.app"
   zenodo_doi: "10.5281/zenodo.XXXXXXX"
 
@@ -40,6 +40,7 @@ features:
     worldcover_year: 2021
     ghsl_from: 2000
     ghsl_to: 2020
+    s2_rgb_figure_date: "2026-10-22"   # Sentinel-2 scene S2A_MSIL2A_20261022T084931 (gee/01, docs/figures/sentinel2_rgb.png)
 
 cleaning:
   min_area_m2: 100

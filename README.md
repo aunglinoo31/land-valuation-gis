@@ -3,7 +3,7 @@
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.XXXXXXX.svg)](https://doi.org/10.5281/zenodo.XXXXXXX)
 **Hosted system:** https://<your-app>.streamlit.app
-**GitHub:** https://github.com/<user>/land-valuation-gis
+**GitHub:** https://github.com/marwanedev/land-valuation-gis
 
 **Course:** CME434 Geographic Information Systems, Karabük University  
 **Department:** Department of Computer Engineering, Karabük University
