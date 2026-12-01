@@ -1,0 +1,7 @@
+# consistent line endings across Windows/macOS/Linux
+* text=auto
+*.tif binary
+*.gpkg binary
+*.xlsx binary
+*.png binary
+*.joblib binary
