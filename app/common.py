@@ -25,30 +25,15 @@ from src.rasters import overlay_png, read_stack, sample_stack, to_xy  # noqa: E4
 P = Paths()
 PROJ = CFG["project"]
 CLASS_COLORS = {"Underpriced": "#1a9641", "Fair": "#f0c419", "Overpriced": "#d7191c"}
+# optional background tiles (the system works without them): light grey canvas
+BASEMAP = ("https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/"
+           "MapServer/tile/{z}/{y}/{x}")
+BASEMAP_ATTR = "Esri, HERE, Garmin, © OpenStreetMap contributors"
+FIT_STUDY_AREA = True          # open every map zoomed to the whole study area
 
 
 def _mtime(p: Path) -> float:
     return p.stat().st_mtime if p.exists() else 0.0
-
-
-# ----------------------------------------------------------------------------- header / footer
-def header():
-    members = " · ".join(f"{m['name']} ({m['number']})" for m in PROJ["members"])
-    st.markdown(
-        f"""<div style="border-bottom:2px solid #3b6ea8;padding-bottom:6px;margin-bottom:10px">
-        <div style="font-size:1.35rem;font-weight:700">{PROJ['title']}</div>
-        <div style="font-size:.9rem"><b>Group members:</b> {members}</div>
-        <div style="font-size:.9rem"><b>Supervisor:</b> {PROJ['supervisor']} &nbsp;|&nbsp; {PROJ['course']}
-        &nbsp;|&nbsp; Study area: {CFG['study_area']['name']}, {CFG['study_area']['province']}</div></div>""",
-        unsafe_allow_html=True)
-    if P.is_demo():
-        st.error("DEMO MODE — the app is running on SYNTHETIC data (demo_data/). Not real listings.")
-
-
-def disclaimer():
-    st.caption("⚠️ **Disclaimer:** The values shown are model estimates for guidance only. They are NOT an "
-               "official appraisal by a licensed valuation expert (SPK lisanslı değerleme uzmanı) and must not be "
-               "used as the sole basis for buying, taxation or expropriation decisions.")
 
 
 # ----------------------------------------------------------------------------- cached data
@@ -132,9 +117,13 @@ def base_map(height_key="basemap"):
     c = a.centroid
     m = folium.Map(location=[c.y, c.x], zoom_start=13, tiles=None, control_scale=True)
     if use:
-        folium.TileLayer("OpenStreetMap", name="OpenStreetMap basemap (optional)").add_to(m)
+        attr = BASEMAP_ATTR or ("© OpenStreetMap contributors" if str(BASEMAP).startswith("http") else None)
+        folium.TileLayer(BASEMAP, attr=attr, name="Basemap (optional)").add_to(m)
     folium.GeoJson(a.__geo_interface__, name="Study area",
                    style_function=lambda _: {"color": "#222", "weight": 2, "fill": False}).add_to(m)
+    if FIT_STUDY_AREA:
+        w, s_, e, n = a.bounds
+        m.fit_bounds([[s_, w], [n, e]])
     return m
 
 
@@ -208,3 +197,22 @@ def classify(asking_unit, pred_unit, band):
 def inside(lat, lon):
     from shapely.geometry import Point
     return study_area_wgs().covers(Point(lon, lat))
+
+
+# ----------------------------------------------------------------------------- tables
+_INT_COLS = ("area_m2", "fiyat_tl", "unit_tl_m2", "pred_oof_tl_m2", "before_tl_m2", "after_tl_m2",
+             "median_tl_m2", "pred_tl_m2")
+_RATIO_COLS = ("price_ratio", "value_score")
+
+
+def show_table(df, **kw):
+    """Dataframe with readable numbers (thousand separators, rounded); the data itself is unchanged."""
+    d = df.copy()
+    cfg = {}
+    for c in d.columns:
+        if c in _INT_COLS:
+            d[c] = pd.to_numeric(d[c], errors="coerce").round(0)
+            cfg[c] = st.column_config.NumberColumn(c, format="localized")
+        elif c in _RATIO_COLS:
+            cfg[c] = st.column_config.NumberColumn(c, format="%.2f")
+    st.dataframe(d, column_config=cfg, hide_index=True, width="stretch", **kw)

@@ -4,7 +4,7 @@ import pandas as pd
 import streamlit as st
 from streamlit_folium import st_folium
 
-from common import (CFG, CLASS_COLORS, IMAR_CATS, add_listings, add_raster, base_map, grid_median, listings,
+from common import (CFG, CLASS_COLORS, show_table, IMAR_CATS, add_listings, add_raster, base_map, grid_median, listings,
                     nearest_listing, parcel_inputs, pred_raster, predict_at, require_model, inside)
 
 b = require_model()
@@ -76,6 +76,5 @@ with c2:
                     st.dataframe(feats.T.rename(columns={0: "value"}).round(3), width="stretch")
 
 st.markdown("##### Listings (filtered)")
-st.dataframe(sel[["point_id", "ilan_tarihi", "imar_cat", "area_m2", "fiyat_tl", "unit_tl_m2"]
-                 + [c for c in ("pred_oof_tl_m2", "price_ratio", "value_class") if c in sel]],
-             width="stretch", hide_index=True)
+show_table(sel[["point_id", "ilan_tarihi", "imar_cat", "area_m2", "fiyat_tl", "unit_tl_m2"]
+               + [c for c in ("pred_oof_tl_m2", "price_ratio", "value_class") if c in sel]])

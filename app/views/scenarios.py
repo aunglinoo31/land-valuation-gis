@@ -5,7 +5,7 @@ import pandas as pd
 import streamlit as st
 from streamlit_folium import st_folium
 
-from common import CFG, P, add_raster, base_map, listings, parcel_inputs, require_model, stack
+from common import CFG, P, show_table, add_raster, base_map, listings, parcel_inputs, require_model, stack
 from src.mapping import predict_grid, scenario_distance
 from src.meta import OSM_LABELS
 from src.model import predict_unit
@@ -97,5 +97,5 @@ with tab2:
                           "after_tl_m2": after.pred.round(0)})
         t["change_%"] = ((t.after_tl_m2 / t.before_tl_m2 - 1) * 100).round(2)
         st.markdown("**Effect on the listings (largest changes)**")
-        st.dataframe(t.sort_values("change_%", ascending=False).head(25), hide_index=True, width="stretch")
+        show_table(t.sort_values("change_%", ascending=False).head(25))
 st.caption("Scenarios change model inputs only; they show the model's sensitivity, not a guaranteed market reaction.")

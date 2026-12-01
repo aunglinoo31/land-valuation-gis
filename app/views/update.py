@@ -3,7 +3,7 @@ import pandas as pd
 import streamlit as st
 from streamlit_folium import st_folium
 
-from common import P, ROOT, add_raster, base_map, pred_raster, registry
+from common import P, ROOT, show_table, add_raster, base_map, pred_raster, registry
 from src.meta import OSM_LABELS
 from src.model import load_registry, save_registry
 from src.update import ingest_layer, ingest_listings, retrain_and_map
@@ -31,8 +31,7 @@ with t1:
             st.dataframe(errors, hide_index=True, width="stretch")
         if len(added):
             st.success(f"{len(added)} listings added (features computed locally). Go to tab 3 to retrain.")
-            st.dataframe(added[["point_id", "ilan_tarihi", "imar_cat", "area_m2", "fiyat_tl", "unit_tl_m2"]],
-                         hide_index=True)
+            show_table(added[["point_id", "ilan_tarihi", "imar_cat", "area_m2", "fiyat_tl", "unit_tl_m2"]])
             st.cache_data.clear()
 
 with t2:

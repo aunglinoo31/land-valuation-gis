@@ -5,7 +5,7 @@ import numpy as np
 import streamlit as st
 from streamlit_folium import st_folium
 
-from common import CFG, P, add_raster, base_map, grid_median, pred_raster, registry, require_model
+from common import CFG, P, show_table, add_raster, base_map, grid_median, pred_raster, registry, require_model
 
 b = require_model()
 v = b["version"]
@@ -31,8 +31,7 @@ if view.startswith("Mahalle") and mp.exists():
     folium.GeoJson(g, style_function=lambda _: {"fillOpacity": 0, "weight": .5, "color": "#333"},
                    tooltip=folium.GeoJsonTooltip(["mahalle", "median_tl_m2", "price_index"])).add_to(m)
     st_folium(m, height=560, use_container_width=True, key="idxmap_m", returned_objects=[])
-    st.dataframe(g.drop(columns="geometry").sort_values("price_index", ascending=False).round(1),
-                 hide_index=True, width="stretch")
+    show_table(g.drop(columns="geometry").sort_values("price_index", ascending=False).round({"price_index": 1}))
 else:
     if view.startswith("Mahalle"):
         st.info("No mahalle boundary layer (data/layers/mahalle.geojson); showing grid cells.")

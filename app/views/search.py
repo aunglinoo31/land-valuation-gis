@@ -2,7 +2,7 @@ import folium
 import streamlit as st
 from streamlit_folium import st_folium
 
-from common import IMAR_CATS, add_listings, base_map, listings, require_model
+from common import IMAR_CATS, show_table, add_listings, base_map, listings, require_model
 
 b = require_model()
 st.subheader("Search listings by budget, area and zoning — best value first")
@@ -33,5 +33,5 @@ for i, r in enumerate(best.itertuples(), 1):
 st_folium(m, height=520, use_container_width=True, key="searchmap", returned_objects=[])
 cols = ["point_id", "imar_cat", "area_m2", "fiyat_tl", "unit_tl_m2", "pred_oof_tl_m2", "value_score", "value_class",
         "ilan_tarihi", "latitude", "longitude"]
-st.dataframe(res[cols], width="stretch", hide_index=True)
+show_table(res[cols])
 st.download_button("Download results (CSV)", res[cols].to_csv(index=False).encode("utf-8"), "search_results.csv")
